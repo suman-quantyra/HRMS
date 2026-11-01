@@ -1,0 +1,88 @@
+{% load i18n %}
+<div class="grid gap-4 lg:grid-cols-2">
+    <!-- Personal Information -->
+    <section>
+        <div class="overflow-hidden rounded-xl border border-[#ebebeb] h-full">
+            <div class="flex items-center justify-between bg-[#f3f3f3] px-3 py-3">
+                <h3 class="text-sm font-semibold text-[#333]">{% trans "Personal Information" %}</h3>
+            </div>
+            <div class="bg-white px-3 py-3">
+                <dl>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Date of birth" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.dob %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.dob|date:"SHORT_DATE_FORMAT"|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Address" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.address %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.address|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Country" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.country %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.country|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "State" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.state %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.state|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "City" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.city %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.city|default:_("Not set") }}
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Information -->
+    <section>
+        <div class="overflow-hidden rounded-xl border border-[#ebebeb] h-full">
+            <div class="flex items-center justify-between bg-[#f3f3f3] px-3 py-3">
+                <h3 class="text-sm font-semibold text-[#333]">{% trans "Recruitment Information" %}</h3>
+            </div>
+            <div class="bg-white px-3 py-3">
+                <dl>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Recruitment" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.stage_id.recruitment_id %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.stage_id.recruitment_id|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Applied Position" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.job_position_id %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.job_position_id|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Current Stage" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.stage_id %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.stage_id|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Offer Letter Status" %}</dt>
+                        <dd class="text-right text-sm {% if candidate.offer_letter_status %}font-medium text-dark-500{% else %}italic text-dark-100{% endif %}">
+                            {{ candidate.get_offer_letter_status_display|default:_("Not set") }}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 py-2">
+                        <dt class="text-xs font-medium text-color-600">{% trans "Hired" %}</dt>
+                        <dd class="text-right text-sm font-medium text-dark-500">
+                            {% if candidate.is_hired %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+</div>
