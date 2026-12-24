@@ -1303,7 +1303,25 @@
          * instead — the sessionStorage cache is stale for programmatic htmx.ajax calls.
          */
         window.onpopstate = null;
-        window.addEventListener("popstate", function () { window.location.reload(); });
+        // Hash-only navigations (any <a href="#">) also fire popstate; reloading
+        // on those caused endless reload loops (e.g. Edit Profile). Only reload
+        // when the path or query actually changed.
+        var ohLocKey = function () { return window.location.pathname + window.location.search; };
+        var ohLastLocKey = ohLocKey();
+        ["pushState", "replaceState"].forEach(function (fn) {
+          var orig = window.history[fn];
+          window.history[fn] = function () {
+            var result = orig.apply(this, arguments);
+            ohLastLocKey = ohLocKey();
+            return result;
+          };
+        });
+        window.addEventListener("popstate", function () {
+          var key = ohLocKey();
+          if (key === ohLastLocKey) return;
+          ohLastLocKey = key;
+          window.location.reload();
+        });
 
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") hideFlyout();
